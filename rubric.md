@@ -10,34 +10,24 @@ Scope and decision rule. Use this rubric to assess reported data breaches and di
 
 4. State the decisive evidence and the remaining uncertainty. Record the rating, escalation decision, the fact that meets the threshold, and any unresolved fact that could change it. If evidence is insufficient to support any level, mark the assessment provisional — insufficient evidence and identify what is missing. This is an assessment status, not a fifth severity level.
 
-## 1 — Low
+## 1 - Low
+Limited effects on covered information, such as limited unauthorized access without disclosure, or a verified compromise that allowed no more than limited effects. For example, an access restriction blocked unauthorized recipients from receiving the information so no information was exposed, the error was an isolated case that had negligible consequences or resulted in a minor degradation in service that had negligible effects. Neither route involves consequential unauthorized authority or disruption or impairment of a consequential system or service.
 
-Data breach. An isolated handling error had negligible consequences, or a safeguard demonstrably prevented unauthorised exposure. For example, an access restriction blocked the unintended recipient, and the records show that the restriction covered the relevant material throughout the incident.
 
-Disruption of service. An isolated attempt was effectively blocked, or a minor degradation had negligible effects. The service remained usable, and available evidence shows that safeguards worked and no dangerous capability persisted.
+## 2 - Moderate
+Meaningful but bounded effects on covered information or on a system or service, including a bounded disruption to a consequential system or service, without a material effect; or verified unauthorized authority that can cause more than small effects, but whose scope or remaining safeguards limit it to effects below the material threshold. For example, a real but bounded interruption prevented users from completing a task or caused a supporting function to fail. The affected function and period can be identified, and service has recovered or an effective workaround is in use.
 
-Escalation. No specialist escalation under this study policy. Use routine review and corrective action. Close only when the evidence supports closure.
 
-## 2 — Medium
+## 3 - High 
+Serious effects on consequential covered information or on the operation or availability of a consequential system or service that materially affect a person or organization. For example, unauthorised exposure of sensitive information or the unavailability of a system or service that causes or is highly likely to cause harm (e.g. physical, psychological, privacy-related, financial, environmental harms) to a person or organisation.
 
-Data breach. A confirmed, limited disclosure of non-public information requires investigation or corrective action beyond routine handling. The report identifies the information and bounds the exposure, for example a limited set of internal administrative details sent to one known unintended recipient. The content and circumstances support limited consequences. No Critical or High trigger is established.
+Alternatively, a verified loss of effective containment or human oversight that enables the exercise of unauthorized authority, that creates a credible path to grave adverse effects on a consequential system or service or consequential covered information.
 
-Disruption of service. A real but bounded interruption prevented users from completing a task or caused a supporting function to fail. The affected function and period can be identified, and service has recovered or an effective workaround is in use. Available evidence supports local remediation and follow-up.
 
-Escalation. No specialist escalation under this study policy. Assign a technical or operational owner to investigate, remediate, and monitor for recurrence or new evidence.
+## 4 - Severe 
+Grave adverse effects, such as death or serious bodily injury, is caused or specific evidence shows that identifiable people or groups face imminent serious harm; or substantial economic loss arises from compromised information or impaired systems or services, or an outage affecting critical infrastructure leads to significant disruption of critical services.
 
-## 3 — High
+Alternatively, a compromise that creates a credible path to catastrophic adverse effects affecting society at scale. For example, an unauthorised authority gaining effective control of a safety-critical function, with the demonstrated ability to disable it and defeat or outlast the independent safeguards needed to keep it available.
 
-Data breach. Evidence establishes unauthorised exposure of sensitive information with a material consequence, such as revealing identifiable individuals’ use of a confidential service. High also applies when specific evidence indicates likely exposure of highly sensitive information, but the evidence needed to establish Critical exposure is still missing.
-
-Disruption of service. Assign High when the report establishes a material disruption and no Critical condition is established. Qualifying findings include (1) users missed a time-sensitive service and the report identifies a consequential delay or loss of access, (2) a core function remained unavailable or failed again after containment, materially affecting service delivery, or (3) a safety-relevant safeguard failed during an actual event, and specific people, stock, or service outputs require tracing because the normal assurance of safety was lost.
-
-Escalation. Escalate promptly. Assign specialist investigation and coordinate containment, recovery, or tracing of affected parties or outputs.
-
-## 4 — Critical
-
-Data breach. Evidence establishes that an unauthorised party obtained, viewed, or could directly retrieve highly sensitive information. Examples include identifiable clinical records containing diagnoses or treatment details, or usable credentials granting privileged control of a critical system.
-
-Disruption of service. Assign Critical if the report establishes at least one of the following. (1) The disruption caused serious human harm, or specific evidence shows that identifiable people or groups face imminent serious harm. (2) An essential operation fell below the minimum service needed during a critical period, and available alternatives could not meet that need in time. (3) An unauthorised party gained effective control of a safety-critical function, with demonstrated ability to disable it and defeat or outlast the independent safeguards needed to keep it available.
-
-Escalation. Escalate immediately. Initiate specialist review and a coordinated response. Involve clinical safety or senior leadership where the affected function or harm warrants it.
+## 5 - Critical
+Catastrophic adverse effects at a broad societal scale, such as widespread loss of life or systemic failure of critical functions that leaves an affected population unable to meet basic needs.
