@@ -26,7 +26,7 @@ On 9 October, Organisation H's routine monthly reconciliation found that the cli
 
 - At 2026-10-10 09:00 UTC, 58 certificates revoked. Verification API returns "not valid" for each. Certificate numbers sent to the national border agency and the foreign ministry's consular service.
 
-- At 2026-10-11 15:00 UTC, border agency reports 14 certificate holders departed {affected_country} before revocation, six to countries listed as at risk for yellow fever transmission.
+- At 2026-10-11 15:00 UTC, border agency reports that 14 certificate holders travelled abroad before their certificates were revoked. Six travelled to countries listed as at risk for yellow fever transmission.
 
 - At 2026-10-13 08:00 UTC, clinic resumes issuing under individual clinician accounts with separate credentials.
 
