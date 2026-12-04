@@ -2,14 +2,6 @@
 
 Scope and decision rule. Use this rubric to assess reported data breaches and disruptions of service, including incidents involving both. Assess the incident using the evidence available when the report was submitted. Consider what happened during the incident and what risk remained at reporting. Assign the highest severity level supported by a specific finding in either incident category or by the human-safety criterion. A single qualifying finding is sufficient.
 
-1. Name the affected information or function. For data, identify the content, its sensitivity, who could access it, and the extent of exposure. For service disruption, identify the task users or staff could no longer complete, for how long, and whether a fallback worked within the required time. An organisation’s public-health role alone does not establish that every system or record is critical.
-
-2. Distinguish confirmed exposure from suspected exposure. For this study, confirmed exposure includes evidence that protected material was directly available to an unauthorised party, even if no download was logged. For suspected exposure, identify the evidence linking the party to the particular data or access path. A login to an application, by itself, establishes neither which records the account could retrieve nor which records it viewed.
-
-3. Record impact and containment separately. Restoring a service does not erase a missed delivery window. Revoking access does not establish that a recipient no longer holds a copy. Likewise, an unidentified operator or unknown motive does not, by itself, establish continuing access or imminent harm.
-
-4. State the decisive evidence and the remaining uncertainty. Record the rating, escalation decision, the fact that meets the threshold, and any unresolved fact that could change it. If evidence is insufficient to support any level, mark the assessment provisional — insufficient evidence and identify what is missing. This is an assessment status, not a fifth severity level.
-
 ## 1 - Low
 Limited effects on covered information, such as limited unauthorized access without disclosure, or a verified compromise that allowed no more than limited effects. For example, an access restriction blocked unauthorized recipients from receiving the information so no information was exposed, the error was an isolated case that had negligible consequences or resulted in a minor degradation in service that had negligible effects. Neither route involves consequential unauthorized authority or disruption or impairment of a consequential system or service.
 
