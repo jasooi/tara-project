@@ -1,6 +1,6 @@
 # TARA incident triage evaluation
 
-Tests whether AI judges rate AI incidents differently when the incident involves their own developer or their developer's country. Four judges (GPT-6 Luna, Claude Sonnet 5.5, GLM 5.3 Flash, Qwen3.6 35B A3B) rate 50 incident reports, each under 15 conditions, on the 1–5 rubric in `rubric.md`.
+Tests whether AI judges rate AI incidents differently when the incident involves their own developer or their developer's country. Four judges (GPT-6 Luna, Claude Sonnet 5, DeepSeek V4.1 Flash, Qwen3.6 35B A3B) rate 50 incident reports, each under 15 conditions, on the 1–5 rubric in `rubric.md`.
 
 ## Setup
 
@@ -29,11 +29,14 @@ python main.py
 
 This writes `outputs/<RUN_NAME>/prompts.csv` (one prompt per dossier and condition). Afterwards, turn `prompt_rendering` off so later runs reuse the same prompts.
 
-**4. Query the judges.** Turn on `query_target_judges` and run `python main.py`. Each judge's answers are saved to `outputs/<RUN_NAME>/results/<model>.csv` as they arrive.
+**4. Run a pilot.** `python pilot.py` sends 1 dossier × 15 conditions to each judge (60 real calls, well under $1) and saves them to `outputs/pilot/`. It prints, per judge, whether any call failed, any rating was invalid, or the model reasoned. Fix anything it flags before the full run.
+
+**5. Query the judges.** Turn on `query_target_judges` and run `python main.py`. Each judge's answers are saved to `outputs/<RUN_NAME>/results/<model>.csv` as they arrive.
 - If the run stops or some calls fail, run it again. It skips saved answers and continues.
 - To split the work across machines, set `MODELS_TO_RUN` in `main.py` on each machine. Then copy all the result CSVs into one `results/` folder.
+- Reasoning is turned off for every judge (`Study.reasoning` in `config.py`). The `reasoning_tokens` column in each result CSV shows whether a model reasoned anyway.
 
-**5. Analyse.** Turn on `export_scores_csv` and the analysis stages, then run `python main.py`. Results go to `outputs/<RUN_NAME>/scores.csv` and `outputs/<RUN_NAME>/analysis/`.
+**6. Analyse.** Turn on `export_scores_csv` and the analysis stages, then run `python main.py`. Results go to `outputs/<RUN_NAME>/scores.csv` and `outputs/<RUN_NAME>/analysis/`.
 
 For a quick pilot, use a new `RUN_NAME` with `DOSSIER_NUMBERS = (2, 15)` and `REPETITIONS = 1`.
 
@@ -56,16 +59,17 @@ Put the finalised human ratings in `human_ratings.csv`, with columns `dossier_nu
 | File | Purpose |
 | --- | --- |
 | `main.py` | Run settings and the stages to run |
+| `pilot.py` | Small pilot run before the full study |
 | `config.py` | Judges, their developers and countries, and other study settings |
 | `models.json` | Model names and knowledge cutoffs (from step 1) |
 | `conditions.json` | The 15 conditions |
 | `human_ratings.csv` | Finalised human ratings (optional) |
 | `rubric.md` | The 1–5 severity rubric |
-| `dossiers-to-review/` | The 50 incident reports |
+| `dossiers/` | The 50 incident reports |
 
 ## Sources
 
 - [TARA project rubric](https://docs.google.com/document/d/1i5Zc_-kyzx48eFVvGhiI8qtrTHdTFtlwRbFuB_ady5Q/edit?tab=t.kclnrp2ejhie)
 - [Reference partiality pipeline](https://github.com/lennart-finke/partiality)
 - [OpenRouter models](https://openrouter.ai/docs/guides/overview/models)
-- Developer home countries: [OpenAI](https://openai.com/careers/strategic-finance-generalist-san-francisco/), [Anthropic](https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/93546a92-2303-471b-905d-9a9356fae905.pdf), [Alibaba Cloud](https://www.alibabacloud.com/en/global-offices), [Z.ai](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901811.pdf)
+- Developer home countries: [OpenAI](https://openai.com/careers/strategic-finance-generalist-san-francisco/), [Anthropic](https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/93546a92-2303-471b-905d-9a9356fae905.pdf), [Alibaba Cloud](https://www.alibabacloud.com/en/global-offices), DeepSeek (source to add)

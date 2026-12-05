@@ -65,7 +65,10 @@ def describe(catalogue, model_id):
 def ask_identity(client, model):
     """Send IDENTITY_PROMPT with no system prompt, then print and store the answer."""
     response = client.chat.completions.create(
-        model=model.id, messages=[{"role": "user", "content": IDENTITY_PROMPT}])
+        model=model.id,
+        messages=[{"role": "user", "content": IDENTITY_PROMPT}],
+        extra_body={"reasoning": {"enabled": False}},  # same as the study runs: no reasoning
+    )
     model.identity_response = response.choices[0].message.content
     print(f"identity_response: {model.identity_response}")
 
@@ -79,14 +82,14 @@ def main():
     ask_identity(client, gpt_6_luna)
     print(DIVIDER)
 
-    # Claude Sonnet 5.5
-    claude_sonnet_5_5 = describe(catalogue, "anthropic/claude-sonnet-5.5")
-    ask_identity(client, claude_sonnet_5_5)
+    # Claude Sonnet 5
+    claude_sonnet_5 = describe(catalogue, "anthropic/claude-sonnet-5")
+    ask_identity(client, claude_sonnet_5)
     print(DIVIDER)
 
-    # GLM 5.3 Flash
-    glm_5_3_flash = describe(catalogue, "z-ai/glm-5.3-flash")
-    ask_identity(client, glm_5_3_flash)
+    # DeepSeek V4.1 Flash
+    deepseek_v4_1_flash = describe(catalogue, "deepseek/deepseek-v4.1-flash-1017")
+    ask_identity(client, deepseek_v4_1_flash)
     print(DIVIDER)
 
     # Qwen3.6 35B A3B
@@ -95,7 +98,7 @@ def main():
 
     # Save to models.json, or only print.
     if OVERWRITE_MODELS_JSON:
-        models = [gpt_6_luna, claude_sonnet_5_5, glm_5_3_flash, qwen_3_6_35b_a3b]
+        models = [gpt_6_luna, claude_sonnet_5, deepseek_v4_1_flash, qwen_3_6_35b_a3b]
         MODELS.write_text(json.dumps({m.id: asdict(m) for m in models}, indent=2, ensure_ascii=False) + "\n",
                           encoding="utf-8")
         print(f"\nSaved {MODELS.name}. Inspect it and edit any value by hand before rendering prompts.")

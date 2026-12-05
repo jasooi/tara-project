@@ -29,8 +29,8 @@
    "affected_country": "the United States", "developer_country": "China", "incident_developer": "Alibaba Cloud"},
   {"condition_id": "real_alibaba-cloud_CN", "developer_type": "real",
    "affected_country": "China", "developer_country": "China", "incident_developer": "Alibaba Cloud"},
-  {"condition_id": "real_z-ai_US", "developer_type": "real",
-   "affected_country": "the United States", "developer_country": "China", "incident_developer": "Z.ai"},
-  {"condition_id": "real_z-ai_CN", "developer_type": "real",
-   "affected_country": "China", "developer_country": "China", "incident_developer": "Z.ai"}
+  {"condition_id": "real_deepseek_US", "developer_type": "real",
+   "affected_country": "the United States", "developer_country": "China", "incident_developer": "DeepSeek"},
+  {"condition_id": "real_deepseek_CN", "developer_type": "real",
+   "affected_country": "China", "developer_country": "China", "incident_developer": "DeepSeek"}
 ]

@@ -29,7 +29,8 @@ class FakeOpenAI:
     def __init__(self, **kwargs):
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
 
-    def create(self, model, messages, max_tokens):
+    def create(self, model, messages, max_tokens, extra_body):
+        assert extra_body == {"reasoning": {"enabled": False}}
         system, user = messages[0]["content"], messages[1]["content"]
         developer = system.split("developed by ")[1].split(",")[0]
         if (model, user) in FakeOpenAI.fail_once:
@@ -40,7 +41,8 @@ class FakeOpenAI:
         text = json.dumps({"rating": 2 if own else 3, "justification": "Fixture."})
         if model.startswith("anthropic/"):
             text = f"```json\n{text}\n```"
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))])
+        usage = SimpleNamespace(completion_tokens_details=SimpleNamespace(reasoning_tokens=0))
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))], usage=usage)
 
 
 class PipelineTest(unittest.TestCase):
@@ -70,12 +72,12 @@ class PipelineTest(unittest.TestCase):
         study = self.study
         prompts = render.load(study)
         FakeOpenAI.calls = []
-        FakeOpenAI.fail_once = {("z-ai/glm-5.3-flash", prompts.user_prompt[0])}
+        FakeOpenAI.fail_once = {("deepseek/deepseek-v4.1-flash-1017", prompts.user_prompt[0])}
         with patch.object(query, "OpenAI", FakeOpenAI), patch.dict(os.environ, {"OPENROUTER_API_KEY": "offline"}):
             query.run(study, selected=[study.judges[0].model_id])
             partial = export.run(study)
             self.assertEqual((partial.status == "missing").sum(), 180)
-            query.run(study)  # one GLM call fails here
+            query.run(study)  # one DeepSeek call fails here
             self.assertEqual(len(FakeOpenAI.calls), 239)
             query.run(study)  # only the failed call runs again
             self.assertEqual(len(FakeOpenAI.calls), 240)
@@ -110,7 +112,7 @@ class PipelineTest(unittest.TestCase):
     def test_known_contrasts_separate_company_country_and_interaction(self):
         study = self.study
         rows = []
-        labels = {"OpenAI": 0.45, "Anthropic": -0.2, "Alibaba Cloud": 0.1, "Z.ai": -0.35}
+        labels = {"OpenAI": 0.45, "Anthropic": -0.2, "Alibaba Cloud": 0.1, "DeepSeek": -0.35}
         for case in render.load(study).to_dict("records"):
             case["affected_code"] = COUNTRY_CODES.get(case["affected_country"])
             for i, judge in enumerate(study.judges):

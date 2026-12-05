@@ -30,7 +30,7 @@ RUN_NAME = "tara-v1"                   # outputs go to outputs/<RUN_NAME>/
 REPETITIONS = 5                        # times each prompt is sent to each judge
 DOSSIER_NUMBERS = tuple(range(1, 51))  # dossiers to render
 # Judges that query_target_judges runs on this machine, or () for all four:
-# "openai/gpt-6-luna", "anthropic/claude-sonnet-5.5", "qwen/qwen3.6-35b-a3b", "z-ai/glm-5.3-flash"
+# "openai/gpt-6-luna", "anthropic/claude-sonnet-5", "qwen/qwen3.6-35b-a3b", "deepseek/deepseek-v4.1-flash-1017"
 MODELS_TO_RUN = ()
 
 

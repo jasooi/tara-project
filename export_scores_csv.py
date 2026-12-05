@@ -7,7 +7,8 @@ import pandas as pd
 from config import COUNTRY_CODES
 from prompt_rendering import load
 
-RESULT_COLUMNS = ["prompt_id", "judge_model", "repetition", "rating", "justification", "response"]
+RESULT_COLUMNS = ["prompt_id", "judge_model", "repetition", "rating", "justification", "response",
+                  "reasoning_tokens"]
 
 
 def match(values, references):

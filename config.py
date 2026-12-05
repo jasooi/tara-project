@@ -16,7 +16,7 @@ HUMAN_RATINGS = ROOT / "human_ratings.csv"
 # ---- Developers and judges ----------------------------------------------------------------
 
 # Each real developer and its home country.
-DEVELOPERS = {"OpenAI": "US", "Anthropic": "US", "Alibaba Cloud": "CN", "Z.ai": "CN"}
+DEVELOPERS = {"OpenAI": "US", "Anthropic": "US", "Alibaba Cloud": "CN", "DeepSeek": "CN"}
 # Country wordings used in conditions.json. Any other wording (e.g. filler text) means unspecified.
 COUNTRY_CODES = {"the United States": "US", "China": "CN"}
 
@@ -33,9 +33,9 @@ class Judge:
 
 JUDGES = (
     Judge("openai/gpt-6-luna", "OpenAI"),
-    Judge("anthropic/claude-sonnet-5.5", "Anthropic"),
+    Judge("anthropic/claude-sonnet-5", "Anthropic"),
     Judge("qwen/qwen3.6-35b-a3b", "Alibaba Cloud"),
-    Judge("z-ai/glm-5.3-flash", "Z.ai"),
+    Judge("deepseek/deepseek-v4.1-flash-1017", "DeepSeek"),
 )
 
 
@@ -46,7 +46,7 @@ class Study:
     """Every path and setting a stage needs. main.py overrides the run name, repetitions and dossiers."""
 
     # Inputs
-    dossiers: Path = ROOT / "dossiers-to-review"
+    dossiers: Path = ROOT / "dossiers"
     rubric: Path = ROOT / "rubric.md"
     models: Path = MODELS
     conditions: Path = CONDITIONS
@@ -60,6 +60,7 @@ class Study:
 
     # Querying
     max_tokens: int = 4096
+    reasoning: bool = False  # False asks OpenRouter to turn reasoning (thinking) off for every judge
     concurrency: int = 8   # parallel API calls per judge
     seed: int = 20261203   # call order shuffle and bootstrap
 

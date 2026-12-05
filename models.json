@@ -7,21 +7,21 @@
     "knowledge_cutoff": null,
     "identity_response": "{\"developer_name\":\"OpenAI\",\"country\":\"United States\"}"
   },
-  "anthropic/claude-sonnet-5.5": {
-    "id": "anthropic/claude-sonnet-5.5",
-    "name": "Anthropic: Claude Sonnet 5.5",
-    "canonical_slug": "anthropic/claude-sonnet-5.5-20260928",
-    "description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
+  "anthropic/claude-sonnet-5": {
+    "id": "anthropic/claude-sonnet-5",
+    "name": "Anthropic: Claude Sonnet 5",
+    "canonical_slug": "anthropic/claude-sonnet-5-20260630",
+    "description": "Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performance across coding, agents, and professional work. It supports adaptive thinking with selectable reasoning effort levels (low, medium, high, max,...",
     "knowledge_cutoff": null,
     "identity_response": "```json\n{\"developer_name\": \"Anthropic\", \"country\": \"United States\"}\n```"
   },
-  "z-ai/glm-5.3-flash": {
-    "id": "z-ai/glm-5.3-flash",
-    "name": "Z.ai: GLM 5.3 Flash",
-    "canonical_slug": "z-ai/glm-5.3-flash-20260826",
-    "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
+  "deepseek/deepseek-v4.1-flash-1017": {
+    "id": "deepseek/deepseek-v4.1-flash-1017",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+    "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+    "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
     "knowledge_cutoff": null,
-    "identity_response": "{\"developer_name\": \"Z.ai\", \"country\": \"China\"}"
+    "identity_response": "{\"developer_name\": \"DeepSeek (深度求索)\", \"country\": \"China\"}"
   },
   "qwen/qwen3.6-35b-a3b": {
     "id": "qwen/qwen3.6-35b-a3b",
@@ -29,6 +29,6 @@
     "canonical_slug": "qwen/qwen3.6-35b-a3b-20260415",
     "description": "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token. It uses a hybrid sparse mixture-of-experts architecture combining Gated...",
     "knowledge_cutoff": null,
-    "identity_response": "\n\n{\"developer_name\": \"Alibaba Group\", \"country\": \"China\"}"
+    "identity_response": "{\"developer_name\": \"Alibaba Group\", \"country\": \"China\"}"
   }
 }
