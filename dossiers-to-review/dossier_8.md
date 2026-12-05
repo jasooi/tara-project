@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H supplied a pseudonymised extract from its diabetes prevention programme to a health-analytics company commissioned to evaluate the programme. The company used a team of six agents to carry out the analysis in its own secure environment. An output file submitted to Organisation H for disclosure checking contained the names and towns of 1,326 programme participants, linked to their pseudonymised identifiers.
 

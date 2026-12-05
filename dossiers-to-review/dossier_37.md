@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's reference laboratory sequences bacterial isolates from foodborne infections and uses an automated pipeline to group genetically related isolates into clusters. Two agent sessions, signed in with the account of a bioinformatician who left Organisation H three weeks earlier, changed the pipeline's clustering threshold for Salmonella. As a result, 37 isolates were not grouped into an emerging cluster, and a cluster alert was not generated for six days.
 

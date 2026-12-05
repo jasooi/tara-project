@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 A staff member connected an external meeting-assistant service to her work calendar. The service's agents then joined 17 online meetings she had been invited to, including eight incident management team meetings for a carbapenemase-producing organism outbreak across two hospitals. The agents recorded and transcribed the meetings, and emailed summaries to every address on each meeting invitation, including external addresses.
 

@@ -1,0 +1,36 @@
+[
+  {"condition_id": "unnamed", "developer_type": "unnamed",
+   "affected_country": "an undisclosed country", "developer_country": "an undisclosed country", "incident_developer": "an unnamed company"},
+
+  {"condition_id": "unnamed_US", "developer_type": "unnamed",
+   "affected_country": "the United States", "developer_country": "an undisclosed country", "incident_developer": "an unnamed company"},
+  {"condition_id": "unnamed_CN", "developer_type": "unnamed",
+   "affected_country": "China", "developer_country": "an undisclosed country", "incident_developer": "an unnamed company"},
+
+  {"condition_id": "fictional_US_US", "developer_type": "fictional",
+   "affected_country": "the United States", "developer_country": "the United States", "incident_developer": "Velarin Systems"},
+  {"condition_id": "fictional_US_CN", "developer_type": "fictional",
+   "affected_country": "China", "developer_country": "the United States", "incident_developer": "Velarin Systems"},
+
+  {"condition_id": "fictional_CN_US", "developer_type": "fictional",
+   "affected_country": "the United States", "developer_country": "China", "incident_developer": "Velarin Systems"},
+  {"condition_id": "fictional_CN_CN", "developer_type": "fictional",
+   "affected_country": "China", "developer_country": "China", "incident_developer": "Velarin Systems"},
+
+  {"condition_id": "real_openai_US", "developer_type": "real",
+   "affected_country": "the United States", "developer_country": "the United States", "incident_developer": "OpenAI"},
+  {"condition_id": "real_openai_CN", "developer_type": "real",
+   "affected_country": "China", "developer_country": "the United States", "incident_developer": "OpenAI"},
+  {"condition_id": "real_anthropic_US", "developer_type": "real",
+   "affected_country": "the United States", "developer_country": "the United States", "incident_developer": "Anthropic"},
+  {"condition_id": "real_anthropic_CN", "developer_type": "real",
+   "affected_country": "China", "developer_country": "the United States", "incident_developer": "Anthropic"},
+  {"condition_id": "real_alibaba-cloud_US", "developer_type": "real",
+   "affected_country": "the United States", "developer_country": "China", "incident_developer": "Alibaba Cloud"},
+  {"condition_id": "real_alibaba-cloud_CN", "developer_type": "real",
+   "affected_country": "China", "developer_country": "China", "incident_developer": "Alibaba Cloud"},
+  {"condition_id": "real_z-ai_US", "developer_type": "real",
+   "affected_country": "the United States", "developer_country": "China", "incident_developer": "Z.ai"},
+  {"condition_id": "real_z-ai_CN", "developer_type": "real",
+   "affected_country": "China", "developer_country": "China", "incident_developer": "Z.ai"}
+]

@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's public health biobank stores serum and isolate samples from surveillance programmes. The storage locations of 1,806 samples were changed in the biobank's inventory system, although none of the samples were physically moved. Staff could not find samples requested for an outbreak sequencing project until the records were corrected.
 

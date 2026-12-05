@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Members of the public who had recently been in contact with Organisation H's vaccine injury support line have reported receiving calls from voices claiming to be Organisation H staff. The callers referred to each person's recent contact with the support line and offered "compensation payments", asking for bank or card details. Telephone recordings shared by two recipients indicate that the calls were made by voice agents, with at least three distinct voices. Organisation H does not make such calls or payments.
 

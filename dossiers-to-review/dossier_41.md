@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H collects reports of suspected side effects after vaccination through an online form, and the reports feed its vaccine safety monitoring. Two agents used by a disability-rights organisation to audit the accessibility of public websites completed and submitted the form 2,716 times with test data. The submissions entered the vaccine safety database, and Organisation H paused its weekly automated signal detection while they were removed.
 

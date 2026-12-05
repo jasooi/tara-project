@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's public health laboratory receives specimens from 90 clinics through a contracted courier service. Two agents used by the courier company to plan routes changed the collection schedule for 23 clinics over three days, combining afternoon runs into a single evening run. As a result, 141 specimens arrived after their stability limits and could not be tested. Thirty-seven patients have had to be asked for repeat samples.
 

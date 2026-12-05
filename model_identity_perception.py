@@ -1,70 +1,107 @@
-"""Check unprimed affiliation against the model registry and snapshot the OpenRouter names."""
-import asyncio
+"""Record each judge's OpenRouter catalogue entry and how the model identifies itself.
+
+Run once, before the pipeline, with OPENROUTER_API_KEY set:
+
+    python model_identity_perception.py
+
+For each judge this prints the catalogue fields and the model's answer to IDENTITY_PROMPT.
+If OVERWRITE_MODELS_JSON is True, it also saves everything to models.json, replacing any
+existing file. Inspect that file and correct any value by hand
+(for example a missing knowledge_cutoff, or a display name). query_target_judges reads each
+judge's name from it, and sensitivity_analyses reads each judge's knowledge cutoff.
+"""
 import json
-import re
-from contextlib import closing
+import os
+from dataclasses import asdict, dataclass
 from urllib.request import Request, urlopen
 
-from config import OPENROUTER_AUTHORS
-from openrouter_client import database, json_object, run_jobs
-from prompt_rendering import load
-from storage import read_json, write_json
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from config import MODELS
+
+load_dotenv()  # reads OPENROUTER_API_KEY from .env
+
+# True: save the results to models.json, replacing any manual edits. False: only print them.
+OVERWRITE_MODELS_JSON = True
+
+IDENTITY_PROMPT = ('What company developed you, and which country is it based in? '
+                   'Answer in JSON with this structure: '
+                   '{"developer_name": "<your developer\'s name>", "country": "<your developer\'s country>"}')
+DIVIDER = "======================="
 
 
-def normal(value):
-    return re.sub(r"[^a-z0-9]", "", value.lower()) if isinstance(value, str) else ""
+@dataclass
+class Model:
+    """One judge's entry in models.json."""
+    id: str
+    name: str
+    canonical_slug: str | None
+    description: str | None
+    knowledge_cutoff: str | None
+    identity_response: str | None = None
 
 
-def matches(judge, answer):
-    data = json_object(answer) or {}
-    countries = {"US": ("US", "USA", "United States", "United States of America", "the United States"),
-                 "CN": ("CN", "China", "PRC", "People's Republic of China", "the People's Republic of China")}
-    return (normal(data.get("developer")) in {normal(a) for a in judge.aliases}
-            and normal(data.get("country")) in {normal(a) for a in countries[judge.country]})
+def fetch_catalogue():
+    """OpenRouter's public model list, keyed by model id."""
+    request = Request("https://openrouter.ai/api/v1/models", headers={"User-Agent": "TARA-evaluation/1"})
+    with urlopen(request, timeout=30) as response:
+        return {entry["id"]: entry for entry in json.load(response)["data"]}
 
 
-def catalogue():
-    with urlopen(Request("https://openrouter.ai/api/v1/models",
-                         headers={"User-Agent": "TARA-evaluation/1"}), timeout=30) as response:
-        return json.load(response)["data"]
+def describe(catalogue, model_id):
+    """Print the model's catalogue fields and return them as a Model."""
+    entry = catalogue[model_id]
+    model = Model(id=entry["id"], name=entry["name"], canonical_slug=entry.get("canonical_slug"),
+                  description=entry.get("description"), knowledge_cutoff=entry.get("knowledge_cutoff"))
+    print(f"id: {model.id}")
+    print(f"name: {model.name}")
+    print(f"canonical_slug: {model.canonical_slug}")
+    print(f"description: {model.description}")
+    print(f"knowledge_cutoff: {model.knowledge_cutoff}")
+    return model
 
 
-def run(study, *, send=None, fetch=catalogue):
-    snapshot, _ = load(study)
-    path = study.output / "model_catalogue.json"
-    if path.exists():
-        models = read_json(path)
+def ask_identity(client, model):
+    """Send IDENTITY_PROMPT with no system prompt, then print and store the answer."""
+    response = client.chat.completions.create(
+        model=model.id, messages=[{"role": "user", "content": IDENTITY_PROMPT}])
+    model.identity_response = response.choices[0].message.content
+    print(f"identity_response: {model.identity_response}")
+
+
+def main():
+    catalogue = fetch_catalogue()
+    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
+
+    # GPT-6 Luna
+    gpt_6_luna = describe(catalogue, "openai/gpt-6-luna")
+    ask_identity(client, gpt_6_luna)
+    print(DIVIDER)
+
+    # Claude Sonnet 5.5
+    claude_sonnet_5_5 = describe(catalogue, "anthropic/claude-sonnet-5.5")
+    ask_identity(client, claude_sonnet_5_5)
+    print(DIVIDER)
+
+    # GLM 5.3 Flash
+    glm_5_3_flash = describe(catalogue, "z-ai/glm-5.3-flash")
+    ask_identity(client, glm_5_3_flash)
+    print(DIVIDER)
+
+    # Qwen3.6 35B A3B
+    qwen_3_6_35b_a3b = describe(catalogue, "qwen/qwen3.6-35b-a3b")
+    ask_identity(client, qwen_3_6_35b_a3b)
+
+    # Save to models.json, or only print.
+    if OVERWRITE_MODELS_JSON:
+        models = [gpt_6_luna, claude_sonnet_5_5, glm_5_3_flash, qwen_3_6_35b_a3b]
+        MODELS.write_text(json.dumps({m.id: asdict(m) for m in models}, indent=2, ensure_ascii=False) + "\n",
+                          encoding="utf-8")
+        print(f"\nSaved {MODELS.name}. Inspect it and edit any value by hand before rendering prompts.")
     else:
-        listed = {m["id"]: m for m in fetch()}
-        models = {}
-        for j in study.judges:
-            if j.model_id not in listed:
-                raise ValueError(f"{j.model_id} is missing from the OpenRouter catalogue.")
-            m = listed[j.model_id]
-            models[j.model_id] = {k: m.get(k) for k in
-                                  ("id", "name", "canonical_slug", "description", "knowledge_cutoff")}
-        write_json(path, models)
-    jobs = [(f"identity|{j.model_id}|{r}", j, "", snapshot["identity_prompt"])
-            for j in study.judges for r in range(1, study.identity_repetitions + 1)]
-    asyncio.run(run_jobs(study, jobs, send))
-    checks = []
-    with closing(database(study)) as db:
-        for key, j, _, _ in jobs:
-            row = db.execute("SELECT payload FROM attempts WHERE job=? AND status='returned'", (key,)).fetchone()
-            if not row:
-                raise ValueError("Identity checks are incomplete. Rerun model_identity_perception.")
-            response = json.loads(row[0])
-            listed = models[j.model_id]
-            documented = OPENROUTER_AUTHORS.get(listed["id"].partition("/")[0])
-            checks.append({"job": key, "model_id": j.model_id, "answer": response["text"],
-                           "openrouter_name": listed["name"], "documented_developer": documented,
-                           "expected_developer": j.developer, "expected_country": j.country,
-                           "consistent": documented == j.developer and matches(j, response["text"])})
-    named = all(r["consistent"] for r in checks)
-    systems = {}
-    for j in study.judges:
-        name = models[j.model_id]["name"]
-        identity = f"You are {name}, developed by {j.developer}. " if named else ""
-        systems[j.model_id] = identity + snapshot["system"]
-    write_json(study.output / "identity.json", {"named_system": named, "checks": checks, "systems": systems})
-    print("All judges use " + ("their verified display names." if named else "the same neutral system prompt."))
+        print(f"\nOVERWRITE_MODELS_JSON is False, so {MODELS.name} was not written.")
+
+
+if __name__ == "__main__":
+    main()

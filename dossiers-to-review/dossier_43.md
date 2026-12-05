@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H manages a regional emergency stockpile of protective equipment and medical supplies held by a third-party logistics company. Stock levels in Organisation H's inventory system are updated by automated stock-adjustment messages from the logistics company. Over three weeks, 46 adjustment messages that the logistics company did not send were accepted by the system. They overstated stock of respirator masks and water purification tablets and understated stock of other items. The discrepancy was found when a deployment for a flood response could not be filled as planned.
 

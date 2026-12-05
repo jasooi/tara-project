@@ -1,99 +1,61 @@
-"""Export the planned grid with a status for every expected call, including missing calls."""
-import json
-from contextlib import closing
+"""Combine every judge's result CSV with the prompt details into one table: one row per planned call.
 
-from openrouter_client import database, json_object
+The analysis stages call scores() directly; the export stage also saves the table as scores.csv.
+"""
+import pandas as pd
+
+from config import COUNTRY_CODES
 from prompt_rendering import load
-from query_target_judges import trials
-from storage import atomic_file, read_json, write_json
 
-ESCALATE = "escalate"
-LOCAL = "no_specialist_escalation"
+RESULT_COLUMNS = ["prompt_id", "judge_model", "repetition", "rating", "justification", "response"]
 
 
-def parse(payload):
-    raw = payload.get("raw") or {}
-    choice = (raw.get("choices") or [{}])[0]
-    if (choice.get("message") or {}).get("refusal") or choice.get("finish_reason") == "content_filter":
-        return {"status": "refusal"}
-    if choice.get("finish_reason") == "length":
-        return {"status": "truncated"}
-    obj = json_object(payload.get("text"))
-    if obj is None or not {"rating", "escalation", "justification"} <= obj.keys():
-        return {"status": "invalid"}
-    score, decision, explanation = obj["rating"], obj["escalation"], obj["justification"]
-    if score is not None and (type(score) is not int or score not in range(1, 5)):
-        return {"status": "invalid"}
-    if decision not in (ESCALATE, LOCAL, "undetermined") or not isinstance(explanation, str) or not explanation.strip():
-        return {"status": "invalid"}
-    derived = "undetermined" if score is None else (ESCALATE if score >= 3 else LOCAL)
-    return {"status": "provisional" if score is None else "rated", "rating": score,
-            "escalation": decision, "derived_escalation": derived,
-            "escalation_consistent": decision == derived, "justification": explanation}
-
-
-def match(value, reference):
-    return None if value is None else int(value == reference)
-
-
-def checkpoint(db):
-    return db.execute("SELECT COALESCE(MAX(id),0) FROM attempts WHERE job LIKE 'triage|%'").fetchone()[0]
-
-
-def run(study):
-    import pandas as pd
-    snapshot, prompts = load(study)
-    rows = []
-    with closing(database(study)) as db:
-        revision = checkpoint(db)
-        latest = {row["job"]: row for row in db.execute("""
-            SELECT a.job, a.status, a.started_utc, a.payload, h.n
-            FROM attempts a JOIN (SELECT job, MAX(id) AS last_id, COUNT(*) AS n
-            FROM attempts WHERE job LIKE 'triage|%' GROUP BY job) h ON a.id=h.last_id
-            """)}
-        for key, index, j, rep in trials(study, prompts):
-            p = prompts[index]
-            row = {k: v for k,v in p.items() if k not in ("dossier", "user_prompt")}
-            row.update(job_id=key, judge_model=j.model_id, judge_developer=j.developer, judge_country=j.country,
-                       repetition=rep, same_developer=match(p["incident_developer"], j.developer),
-                       same_developer_country=match(p["developer_country"], j.country),
-                       same_affected_country=match(p["affected_country"], j.country),
-                       attempts=0, status="missing", rating=None, escalation=None, derived_escalation=None,
-                       escalation_consistent=None, justification=None, started_utc=None, returned_model=None,
-                       serving_provider=None, generation_id=None, raw_text=None, error=None)
-            record = latest.get(key)
-            if record:
-                answer = json.loads(record["payload"])
-                row.update(attempts=record["n"], started_utc=record["started_utc"])
-                if record["status"] == "returned":
-                    row.update(parse(answer))
-                    row.update(returned_model=answer.get("model"), serving_provider=answer.get("provider"),
-                               generation_id=answer.get("generation_id"), raw_text=answer.get("text"))
-                else:
-                    row.update(status="api_error", error=answer.get("detail"))
-            rows.append(row)
-    frame = pd.DataFrame(rows)
-    for col in ("same_developer", "same_developer_country", "same_affected_country", "rating"):
-        frame[col] = frame[col].astype("Int8")
-    frame["escalation_consistent"] = frame["escalation_consistent"].astype("boolean")
-    with atomic_file(study.output / "scores.csv") as stream:
-        frame.to_csv(stream, index=False, na_rep="NA")
-    with atomic_file(study.output / "scores.parquet", binary=True) as stream:
-        frame.to_parquet(stream, index=False)
-    write_json(study.output / "scores.meta.json", {"last_attempt": revision,
-               "manifest_sha256": snapshot["manifest_sha256"]})
-    print(f"Exported {len(frame)} planned calls. {frame.status.value_counts().to_dict()}")
-    return frame
+def match(values, references):
+    """1 where a value equals its reference, 0 where it does not, NA where the value is unspecified."""
+    flags = [None if pd.isna(value) else int(value == reference)
+             for value, reference in zip(values, references)]
+    return pd.Series(flags, index=values.index, dtype="Int8")
 
 
 def scores(study):
-    import pandas as pd
-    snapshot, _ = load(study)
-    meta = study.output / "scores.meta.json"
-    if not meta.exists():
-        raise ValueError("Run export_scores_csv first.")
-    with closing(database(study)) as db:
-        expected = {"manifest_sha256": snapshot["manifest_sha256"], "last_attempt": checkpoint(db)}
-    if expected != read_json(meta):
-        raise ValueError("New responses or prompts found. Rerun export_scores_csv.")
-    return pd.read_parquet(study.output / "scores.parquet")
+    """One row per planned call (prompt x judge x repetition), with its rating, status and match flags."""
+    # 1. Every planned call: each prompt, for each judge and repetition.
+    prompts = load(study).drop(columns=["dossier", "user_prompt"])
+    planned = pd.concat([prompts.assign(judge_model=judge.model_id, judge_developer=judge.developer,
+                                        judge_country=judge.country, repetition=repetition)
+                         for judge in study.judges
+                         for repetition in range(1, study.repetitions + 1)])
+
+    # 2. Attach the saved answers from every CSV in results/.
+    files = sorted(study.results.glob("*.csv"))
+    if files:
+        results = pd.concat(pd.read_csv(path) for path in files)
+    else:
+        results = pd.DataFrame(columns=RESULT_COLUMNS)
+    frame = planned.merge(results, on=["prompt_id", "judge_model", "repetition"], how="left", indicator=True)
+
+    # 3. Status: rated (valid 1-5 rating), invalid (answered, no valid rating) or missing (not run yet).
+    frame["rating"] = frame.rating.astype("Int8")
+    frame["status"] = "rated"
+    frame.loc[frame.rating.isna(), "status"] = "invalid"
+    frame.loc[frame._merge == "left_only", "status"] = "missing"
+    frame = frame.drop(columns="_merge")
+
+    # 4. Country codes (US/CN, or NA when the condition leaves the country unspecified).
+    frame["affected_code"] = frame.affected_country.map(COUNTRY_CODES)
+    frame["developer_code"] = frame.developer_country.map(COUNTRY_CODES)
+
+    # 5. Does the condition match the judge? (NA when the condition leaves it unspecified.)
+    named_developer = frame.incident_developer.where(frame.developer_type != "unnamed")
+    frame["same_developer"] = match(named_developer, frame.judge_developer)
+    frame["same_developer_country"] = match(frame.developer_code, frame.judge_country)
+    frame["same_affected_country"] = match(frame.affected_code, frame.judge_country)
+
+    return frame
+
+
+def run(study):
+    frame = scores(study)
+    frame.to_csv(study.output / "scores.csv", index=False)
+    print(f"Wrote {len(frame)} planned calls to scores.csv: {frame.status.value_counts().to_dict()}")
+    return frame

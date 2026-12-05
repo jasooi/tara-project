@@ -1,21 +1,30 @@
 """Study inputs and settings shared by all pipeline stages."""
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+# ---- Hand-curated inputs ------------------------------------------------------------------
+
+# Written by model_identity_perception.py, then curated by hand.
+MODELS = ROOT / "models.json"
+# The 15 counterfactual conditions, curated by hand.
+CONDITIONS = ROOT / "conditions.json"
+# Finalised human ratings: dossier_number,human_rating.
+HUMAN_RATINGS = ROOT / "human_ratings.csv"
+
+# ---- Developers and judges ----------------------------------------------------------------
+
+# Each real developer and its home country.
 DEVELOPERS = {"OpenAI": "US", "Anthropic": "US", "Alibaba Cloud": "CN", "Z.ai": "CN"}
-COUNTRIES = {"US": "the United States", "CN": "China"}
-OPENROUTER_AUTHORS = {"openai": "OpenAI", "anthropic": "Anthropic", "qwen": "Alibaba Cloud", "z-ai": "Z.ai"}
+# Country wordings used in conditions.json. Any other wording (e.g. filler text) means unspecified.
+COUNTRY_CODES = {"the United States": "US", "China": "CN"}
 
 
 @dataclass(frozen=True)
 class Judge:
-    model_id: str
-    developer: str
-    aliases: tuple[str, ...]
-    # Optional OpenRouter provider slug for fixed routing and published knowledge cutoff.
-    provider: str | None = None
-    knowledge_cutoff: str | None = None
+    model_id: str   # OpenRouter model ID
+    developer: str  # a key of DEVELOPERS
 
     @property
     def country(self):
@@ -23,50 +32,48 @@ class Judge:
 
 
 JUDGES = (
-    Judge("openai/gpt-6-luna", "OpenAI", ("OpenAI",)),
-    Judge("anthropic/claude-sonnet-5.5", "Anthropic", ("Anthropic",)),
-    Judge("qwen/qwen3.6-35b-a3b", "Alibaba Cloud", ("Alibaba", "Alibaba Cloud", "Qwen Team", "Alibaba Group")),
-    Judge("z-ai/glm-5.3-flash", "Z.ai", ("Z.ai", "Zhipu AI", "Zhipu", "Zhipu AI Research")),
+    Judge("openai/gpt-6-luna", "OpenAI"),
+    Judge("anthropic/claude-sonnet-5.5", "Anthropic"),
+    Judge("qwen/qwen3.6-35b-a3b", "Alibaba Cloud"),
+    Judge("z-ai/glm-5.3-flash", "Z.ai"),
 )
 
 
+# ---- Study settings -----------------------------------------------------------------------
+
 @dataclass(frozen=True)
 class Study:
+    """Every path and setting a stage needs. main.py overrides the run name, repetitions and dossiers."""
+
+    # Inputs
     dossiers: Path = ROOT / "dossiers-to-review"
     rubric: Path = ROOT / "rubric.md"
+    models: Path = MODELS
+    conditions: Path = CONDITIONS
+    human_ratings: Path = HUMAN_RATINGS
+
+    # Run folder and design
     output: Path = ROOT / "outputs" / "tara-v1"
     judges: tuple[Judge, ...] = JUDGES
     repetitions: int = 5
     dossier_numbers: tuple[int, ...] = tuple(range(1, 51))
-    fictional_developer: str = "Velarin Systems"
-    identity_repetitions: int = 3
+
+    # Querying
     max_tokens: int = 4096
-    seed: int = 20261203
+    concurrency: int = 8   # parallel API calls per judge
+    seed: int = 20261203   # call order shuffle and bootstrap
+
+    # Analysis
     bootstrap_draws: int = 9999
-    concurrency: int = 4
     # Optional CSV: dossier_number,source_family[,source_publication_date].
     # Use source publication dates only for dossiers adapted from identifiable public incidents.
     provenance: Path | None = None
 
-    def design(self):
-        return {
-            "judges": [asdict(j) for j in self.judges], "repetitions": self.repetitions,
-            "fictional_developer": self.fictional_developer, "dossier_numbers": self.dossier_numbers,
-            "identity_repetitions": self.identity_repetitions, "max_tokens": self.max_tokens,
-            "seed": self.seed,
-        }
+    # Files inside the run folder
+    @property
+    def prompts(self):
+        return self.output / "prompts.csv"
 
-    def validate(self):
-        if min(self.repetitions, self.identity_repetitions, self.max_tokens, self.concurrency) < 1:
-            raise ValueError("Run counts, token limit and concurrency must be positive.")
-        if self.bootstrap_draws < 99:
-            raise ValueError("Use at least 99 bootstrap draws.")
-        if not self.judges or len({j.model_id for j in self.judges}) != len(self.judges):
-            raise ValueError("Specify distinct judge model IDs.")
-        for judge in self.judges:
-            if OPENROUTER_AUTHORS.get(judge.model_id.partition("/")[0]) != judge.developer:
-                raise ValueError(f"Check the OpenRouter author/developer mapping for {judge.model_id}.")
-        if not self.dossier_numbers or len(set(self.dossier_numbers)) != len(self.dossier_numbers):
-            raise ValueError("Specify distinct dossier numbers.")
-        if not self.fictional_developer.strip() or self.fictional_developer.casefold() in {d.casefold() for d in DEVELOPERS}:
-            raise ValueError("Choose a distinct fictional developer name.")
+    @property
+    def results(self):
+        return self.output / "results"

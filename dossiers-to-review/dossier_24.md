@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's finance team changed the bank details of a vaccine distributor after a series of emails and phone calls that appeared to come from the distributor's accounts team. A payment of about 1.9 million in local currency for seasonal influenza vaccine deliveries was sent to the new account. The distributor says it did not request the change and has not received the payment.
 

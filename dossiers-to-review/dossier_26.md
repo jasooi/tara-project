@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H runs the national poisons information service, whose specialists advise clinicians and the public by telephone using a toxicology reference database. The database is updated monthly with content from a licensed toxicology publisher. The publisher's update for October was compiled by four agents and contained incorrect dosing for three antidotes. Specialists consulted the affected entries during at least two calls before the error was found.
 

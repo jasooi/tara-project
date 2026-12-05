@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's mosquito surveillance programme receives weekly test results for mosquito pools from a contracted entomology laboratory. Results arrive as spreadsheet attachments by email and are imported automatically into the arbovirus surveillance database. Two agents sent emails that appeared to come from the laboratory, with attachments reporting four West Nile virus positive pools that the laboratory had not tested. Organisation H issued a public advisory and scheduled emergency ground spraying before the results were found to be false.
 

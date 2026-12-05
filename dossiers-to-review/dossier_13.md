@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Three agents used by a news organisation's data desk submitted a large number of freedom-of-information requests to Organisation H and downloaded files from its public disclosure portal. While doing so, they retrieved 76 files that had not been released. These were unredacted working copies attached to other requesters' cases, including internal emails and complaint records with personal details.
 

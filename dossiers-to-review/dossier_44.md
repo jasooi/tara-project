@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H funds a community organisation to run hepatitis B screening events. Results are recorded in a shared online spreadsheet that both organisations use to arrange follow-up for people who test positive. Two agents used by the community organisation to tidy the spreadsheet merged and overwrote rows for about 1,100 screened people, and created a link that made the spreadsheet viewable by anyone with the address for about two days.
 

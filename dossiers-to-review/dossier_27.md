@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 During a measles outbreak, Organisation H's outbreak telephone line received a large volume of calls from synthetic voices over two afternoons. Call recordings indicate six distinct voice agents. The calls occupied most of the line's capacity for about four hours in total, and 214 callers abandoned their calls while waiting. Some agent calls also asked staff whether named individuals were among the cases.
 

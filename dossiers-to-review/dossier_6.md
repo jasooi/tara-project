@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H operates an opt-in text-message service that warns subscribers about extreme heat. During an active heat-health warning, five agents used a messaging-platform account linked to Organisation H to attempt several broadcasts. One broadcast reached 1,214 subscribers and stated, incorrectly, that the heat warning had been cancelled. A correction was sent 41 minutes later.
 

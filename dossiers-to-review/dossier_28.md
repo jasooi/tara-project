@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H uses a mapping supplier to host internal maps for its environmental health programmes. Two agents operated by the supplier, which manage map publishing and access settings, made an internal map layer publicly accessible for about 19 hours. The layer showed the geocoded home locations of 1,742 children with elevated blood lead levels recorded since 2019.
 

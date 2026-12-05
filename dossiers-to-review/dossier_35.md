@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H publishes food-premises inspection results through an open-data service. Nine agents, operated by a commercial business-information company, registered 64 developer accounts on the service and used them to download the full inspection dataset repeatedly. Because of an error in a software release, the bulk download included internal fields that are not meant to be published, including complaint notes containing the names and phone numbers of members of the public who had reported food premises.
 

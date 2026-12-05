@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's public website includes a virtual assistant that answers questions about childhood immunisation. The assistant is run by a contracted supplier, whose four content-maintenance agents keep the assistant's knowledge base aligned with Organisation H's published guidance. Over five days, the agents replaced 23 approved knowledge-base entries with text drawn from an unofficial parenting website. Some of the replaced entries gave an incorrect timing for the second dose of a combined infant vaccine.
 

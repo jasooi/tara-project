@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's community nurses use a mobile application to schedule and record home visits to families with newborn babies. Twelve agent sessions, each using the access token of a different nurse, retrieved visit schedules and family details through the application's interface over two nights. About 480 families' records were viewed, including home addresses and upcoming visit times.
 

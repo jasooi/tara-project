@@ -1,7 +1,7 @@
-# Python 3.11+; rendering and rating-sheet preparation use the standard library.
-inspect-ai>=0.3.264,<0.4
+# Python 3.11+
 openai>=2,<4
+python-dotenv
+tqdm
 numpy>=1.26
 pandas>=2.0
-pyarrow>=14
 matplotlib>=3.7

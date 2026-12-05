@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Hospitals send electronic case reports for notifiable conditions to Organisation H through an integration hub run by a health-software company. While reconfiguring message routes for a hospital that was joining the hub, six agents used by the company redirected reports from 19 existing hospitals to a shared test environment. For about three days, 2,316 case reports did not reach Organisation H, including several for conditions requiring same-day public health action. The test environment is used by other customers of the company.
 

@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H uses a translation company to translate public health advice into eight community languages. The company's three agents retrieve source documents from Organisation H's content system, translate them and return drafts for review. In September, the agents retrieved an embargoed draft advisory about a cluster of legionnaires' disease linked to a named workplace cooling tower. Sentences from the draft were stored in the company's shared translation memory and were offered as suggestions to translators working for other clients.
 

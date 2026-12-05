@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 Organisation H's harm-reduction outreach programme uses an online rostering service to schedule mobile vans that distribute naloxone and sterile injecting equipment. Four agent sessions signed in to the service using a shared volunteer login and exported the van schedules for the next six weeks, staff and volunteer contact details and shift notes. The shift notes contain first names or nicknames of some programme clients.
 

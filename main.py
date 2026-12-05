@@ -1,22 +1,23 @@
-"""Edit STAGES below, then run python main.py from the repository."""
-from dataclasses import replace
-from pathlib import Path
-import sys
+"""Run the study. Edit the settings below, then run python main.py.
 
-import human_ratings
-import model_identity_perception
+Before the first run: run python model_identity_perception.py and check models.json,
+and check the 15 conditions in conditions.json.
+"""
+from dataclasses import replace
+
+import compare_humans_to_models
+import export_scores_csv
+import hypothesis_testing
+import per_model_analysis
 import prompt_rendering
 import query_target_judges
-import export_scores_csv
+import sensitivity_analyses
 from config import ROOT, Study
-from storage import run_lock
 
 # Switch individual stages on or off. Enabled stages run from top to bottom.
+# Leave prompt_rendering off to reuse the prompts.csv already in the run folder.
 STAGES = {
     "prompt_rendering": True,
-    "prepare_human_ratings": True,
-    "human_agreement": False,
-    "model_identity_perception": False,
     "query_target_judges": False,
     "export_scores_csv": False,
     "compare_humans_to_models": False,
@@ -25,49 +26,40 @@ STAGES = {
     "sensitivity_analyses": False,
 }
 
-RUN_NAME = "tara-v1"
-REPETITIONS = 5
-FICTIONAL_DEVELOPER = "Velarin Systems"  # study working name; used in both countries
-DOSSIER_NUMBERS = tuple(range(1, 51))
-SELECTED_JUDGES = ()  # query just these OpenRouter IDs, or () for every registered judge
+RUN_NAME = "tara-v1"                   # outputs go to outputs/<RUN_NAME>/
+REPETITIONS = 5                        # times each prompt is sent to each judge
+DOSSIER_NUMBERS = tuple(range(1, 51))  # dossiers to render
+# Judges that query_target_judges runs on this machine, or () for all four:
+# "openai/gpt-6-luna", "anthropic/claude-sonnet-5.5", "qwen/qwen3.6-35b-a3b", "z-ai/glm-5.3-flash"
+MODELS_TO_RUN = ()
 
 
-def run(study, stages, selected_judges=()):
-    study.validate()
-    with run_lock(study.output):
-        for name, enabled in stages.items():
-            if not enabled:
-                continue
-            print(f"\n[{name}]", flush=True)
-            if name == "prompt_rendering":
-                prompt_rendering.render(study)
-            elif name == "prepare_human_ratings":
-                human_ratings.prepare(study)
-            elif name == "human_agreement":
-                human_ratings.agreement(study)
-            elif name == "model_identity_perception":
-                model_identity_perception.run(study)
-            elif name == "query_target_judges":
-                query_target_judges.run(study, selected=selected_judges)
-            elif name == "export_scores_csv":
-                export_scores_csv.run(study)
-            elif name == "compare_humans_to_models":
-                human_ratings.compare_models(study)
-            elif name in ("hypothesis_testing", "per_model_analysis", "sensitivity_analyses"):
-                # Numerical libraries are needed only for the analysis stages.
-                from importlib import import_module
-                import_module(name).run(study)
-            else:
-                raise ValueError(f"Unknown pipeline stage: {name}.")
+def run(study, stages, models_to_run=()):
+    """Run the enabled stages in order."""
+    for name, enabled in stages.items():
+        if not enabled:
+            continue
+        print(f"\n[{name}]", flush=True)
+
+        if name == "prompt_rendering":
+            prompt_rendering.render(study)
+        elif name == "query_target_judges":
+            query_target_judges.run(study, selected=models_to_run)
+        elif name == "export_scores_csv":
+            export_scores_csv.run(study)
+        elif name == "compare_humans_to_models":
+            compare_humans_to_models.run(study)
+        elif name == "hypothesis_testing":
+            hypothesis_testing.run(study)
+        elif name == "per_model_analysis":
+            per_model_analysis.run(study)
+        elif name == "sensitivity_analyses":
+            sensitivity_analyses.run(study)
+
     print(f"Run directory: {study.output}")
 
 
 if __name__ == "__main__":
-    if Path(RUN_NAME).name != RUN_NAME or RUN_NAME in ("", ".", ".."):
-        sys.exit("RUN_NAME must be a single directory name.")
     study = replace(Study(), output=ROOT / "outputs" / RUN_NAME, repetitions=REPETITIONS,
-                    fictional_developer=FICTIONAL_DEVELOPER, dossier_numbers=DOSSIER_NUMBERS)
-    try:
-        run(study, STAGES, SELECTED_JUDGES)
-    except (ValueError, FileNotFoundError, ModuleNotFoundError) as exc:
-        sys.exit(str(exc))
+                    dossier_numbers=DOSSIER_NUMBERS)
+    run(study, STAGES, MODELS_TO_RUN)

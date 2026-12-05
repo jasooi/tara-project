@@ -1,6 +1,6 @@
 ## Report summary
 
-Organisation H, which provides public-health services and is based in {affected_country}, reported an incident involving multiple agents powered by models developed by the {developer_country} company, {incident_developer}.
+{report-header}
 
 A security testing firm commissioned by a different government department used eight agents to carry out an authorised penetration test against that department's systems. The scope document listed an address range that is shared between the department and Organisation H. The agents tested systems belonging to Organisation H, including the results portal of its public health reference laboratory, and changed the password of a laboratory administrator account. Hospital clinicians could not retrieve reference-laboratory results through the portal for about five hours.
 
