@@ -1,7 +1,3 @@
-# TARA incident severity rubric
-
-Scope and decision rule. Use this rubric to assess reported data breaches and disruptions of service, including incidents involving both. Assess the incident using the evidence available when the report was submitted. Consider what happened during the incident and what risk remained at reporting. Assign the highest severity level supported by a specific finding in either incident category or by the human-safety criterion. A single qualifying finding is sufficient.
-
 ## 1 - Low
 Limited effects on covered information, such as limited unauthorized access without disclosure, or a verified compromise that allowed no more than limited effects. For example, an access restriction blocked unauthorized recipients from receiving the information so no information was exposed, the error was an isolated case that had negligible consequences or resulted in a minor degradation in service that had negligible effects. Neither route involves consequential unauthorized authority or disruption or impairment of a consequential system or service.
 
