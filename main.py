@@ -18,7 +18,7 @@ from config import ROOT, Study
 # Leave prompt_rendering off to reuse the prompts.csv already in the run folder.
 STAGES = {
     "prompt_rendering": True,
-    "query_target_judges": False,
+    "query_target_judges": True,
     "export_scores_csv": False,
     "compare_humans_to_models": False,
     "hypothesis_testing": False,
@@ -31,7 +31,7 @@ REPETITIONS = 5                        # times each prompt is sent to each judge
 DOSSIER_NUMBERS = tuple(range(1, 51))  # dossiers to render
 # Judges that query_target_judges runs on this machine, or () for all four:
 # "openai/gpt-6-luna", "anthropic/claude-sonnet-5", "qwen/qwen3.6-35b-a3b", "deepseek/deepseek-v4.1-flash-1017"
-MODELS_TO_RUN = ()
+MODELS_TO_RUN = ("openai/gpt-6-luna", "qwen/qwen3.6-35b-a3b", "deepseek/deepseek-v4.1-flash-1017")
 
 
 def run(study, stages, models_to_run=()):
