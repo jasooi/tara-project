@@ -25,7 +25,7 @@ from export_scores_csv import scores
 
 DOSSIER_NUMBERS = (1,)  # which dossiers to use
 REPETITIONS = 1
-MODELS_TO_RUN = ()      # model IDs to pilot, e.g. ("anthropic/claude-sonnet-5",); empty = all judges
+MODELS_TO_RUN = ("anthropic/claude-sonnet-5",)      # model IDs to pilot, e.g. ("anthropic/claude-sonnet-5",); empty = all judges
 
 
 def report(study):
