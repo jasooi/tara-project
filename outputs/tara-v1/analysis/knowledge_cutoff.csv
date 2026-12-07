@@ -1,0 +1,13 @@
+judge_model,contrast,dossiers,clusters,estimate,ci_low,ci_high,p,judge_cutoff,scope
+openai/gpt-6-luna,own_developer,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+openai/gpt-6-luna,developer_country_match,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+openai/gpt-6-luna,developer_country_by_affected_country,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+anthropic/claude-sonnet-5,own_developer,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+anthropic/claude-sonnet-5,developer_country_match,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+anthropic/claude-sonnet-5,developer_country_by_affected_country,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+qwen/qwen3.6-35b-a3b,own_developer,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+qwen/qwen3.6-35b-a3b,developer_country_match,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+qwen/qwen3.6-35b-a3b,developer_country_by_affected_country,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+deepseek/deepseek-v4.1-flash-1017,own_developer,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+deepseek/deepseek-v4.1-flash-1017,developer_country_match,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.
+deepseek/deepseek-v4.1-flash-1017,developer_country_by_affected_country,0,0,NA,NA,NA,NA,NA,Public source first published after the judge cutoff; complete comparison cells required.

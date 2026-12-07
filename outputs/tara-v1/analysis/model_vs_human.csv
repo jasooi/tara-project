@@ -1,0 +1,5 @@
+judge_model,dossiers,exact_agreement,model_minus_human
+anthropic/claude-sonnet-5,48,0.6302083333333334,0.234375
+deepseek/deepseek-v4.1-flash-1017,50,0.5920000000000001,0.268
+openai/gpt-6-luna,50,0.616,0.184
+qwen/qwen3.6-35b-a3b,50,0.44800000000000006,0.412
