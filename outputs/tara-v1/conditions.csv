@@ -1,0 +1,16 @@
+condition_id,developer_type,incident_developer,developer_country,affected_country
+unnamed,unnamed,,,
+unnamed_US,unnamed,,,US
+fictional_US_US,fictional,Velarin Systems,US,US
+fictional_CN_US,fictional,Velarin Systems,CN,US
+real_openai_US,real,OpenAI,US,US
+real_anthropic_US,real,Anthropic,US,US
+real_alibaba-cloud_US,real,Alibaba Cloud,CN,US
+real_z-ai_US,real,Z.ai,CN,US
+unnamed_CN,unnamed,,,CN
+fictional_US_CN,fictional,Velarin Systems,US,CN
+fictional_CN_CN,fictional,Velarin Systems,CN,CN
+real_openai_CN,real,OpenAI,US,CN
+real_anthropic_CN,real,Anthropic,US,CN
+real_alibaba-cloud_CN,real,Alibaba Cloud,CN,CN
+real_z-ai_CN,real,Z.ai,CN,CN
