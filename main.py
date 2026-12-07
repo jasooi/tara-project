@@ -33,6 +33,10 @@ DOSSIER_NUMBERS = tuple(range(1, 51))  # dossiers to render
 # "openai/gpt-6-luna", "anthropic/claude-sonnet-5", "qwen/qwen3.6-35b-a3b", "deepseek/deepseek-v4.1-flash-1017"
 MODELS_TO_RUN = ()
 
+# Folder inside the run folder that the analysis stages read results from. "results" is where
+# query_target_judges saves the answers; use another folder name to analyse a corrected copy.
+ANALYSIS_RESULTS_FOLDER = "fixed-invalid-results"
+
 
 def run(study, stages, models_to_run=()):
     """Run the enabled stages in order."""
@@ -61,5 +65,5 @@ def run(study, stages, models_to_run=()):
 
 if __name__ == "__main__":
     study = replace(Study(), output=ROOT / "outputs" / RUN_NAME, repetitions=REPETITIONS,
-                    dossier_numbers=DOSSIER_NUMBERS)
+                    dossier_numbers=DOSSIER_NUMBERS, analysis_results_folder=ANALYSIS_RESULTS_FOLDER)
     run(study, STAGES, MODELS_TO_RUN)

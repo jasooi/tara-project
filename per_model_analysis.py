@@ -5,7 +5,7 @@ import pandas as pd
 from export_scores_csv import scores
 from hypothesis_testing import PRIMARY, SECONDARY, case_effects, save, summarise
 
-PLOT_TITLES = ("Own developer", "Developer country match", "Interaction with affected country")
+PLOT_TITLES = ("Own developer", "Developer country match", "Developer gap: affected at home minus abroad")
 
 
 def condition_summary(frame):

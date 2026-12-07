@@ -69,6 +69,9 @@ class Study:
     # Optional CSV: dossier_number,source_family[,source_publication_date].
     # Use source publication dates only for dossiers adapted from identifiable public incidents.
     provenance: Path | None = None
+    # Folder inside the run folder whose result CSVs the analysis reads. Querying always writes
+    # to results/; point this at another folder (e.g. a corrected copy) to analyse that instead.
+    analysis_results_folder: str = "results"
 
     # Files inside the run folder
     @property
@@ -77,4 +80,10 @@ class Study:
 
     @property
     def results(self):
+        """Where query_target_judges saves each judge's answers."""
         return self.output / "results"
+
+    @property
+    def analysis_results(self):
+        """Where the analysis stages read the judges' answers from."""
+        return self.output / self.analysis_results_folder

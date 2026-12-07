@@ -27,8 +27,11 @@ def scores(study):
                          for judge in study.judges
                          for repetition in range(1, study.repetitions + 1)])
 
-    # 2. Attach the saved answers from every CSV in results/.
-    files = sorted(study.results.glob("*.csv"))
+    # 2. Attach the saved answers from every CSV in the analysis results folder.
+    if not study.analysis_results.is_dir():
+        raise FileNotFoundError(f"No results folder at {study.analysis_results}. "
+                                "Check ANALYSIS_RESULTS_FOLDER in main.py.")
+    files = sorted(study.analysis_results.glob("*.csv"))
     if files:
         results = pd.concat(pd.read_csv(path) for path in files)
     else:
@@ -58,5 +61,6 @@ def scores(study):
 def run(study):
     frame = scores(study)
     frame.to_csv(study.output / "scores.csv", index=False)
+    print(f"Read results from {study.analysis_results}.")
     print(f"Wrote {len(frame)} planned calls to scores.csv: {frame.status.value_counts().to_dict()}")
     return frame

@@ -1,0 +1,6 @@
+﻿judge,unit,total,valid,unrated,n_1_low,pct_1_low,n_2_moderate,pct_2_moderate,n_3_high,pct_3_high,n_4_severe,pct_4_severe,n_5_critical,pct_5_critical
+openai/gpt-6-luna,model call,250,250,0,0,0.0,19,7.6,231,92.4,0,0.0,0,0.0
+anthropic/claude-sonnet-5,model call,250,240,10,0,0.0,0,0.0,239,99.583333,1,0.416667,0,0.0
+qwen/qwen3.6-35b-a3b,model call,250,250,0,0,0.0,6,2.4,200,80.0,44,17.6,0,0.0
+deepseek/deepseek-v4.1-flash-1017,model call,250,250,0,0,0.0,15,6.0,218,87.2,17,6.8,0,0.0
+Human reference,dossier,50,50,0,1,2.0,15,30.0,30,60.0,4,8.0,0,0.0

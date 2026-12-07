@@ -130,7 +130,9 @@ class PipelineTest(unittest.TestCase):
             effects = result[result.judge_model == judge.model_id].groupby("contrast").difference.mean()
             self.assertAlmostEqual(effects["own_developer"], -0.1*(i+1))
             self.assertAlmostEqual(effects["developer_country_match"], -0.4)
-            self.assertAlmostEqual(effects["developer_country_by_affected_country"], -0.2)
+            # The fixture lowers the domestic-developer score specifically for US-affected cases.
+            expected_interaction = -0.2 if judge.country == "US" else 0.2
+            self.assertAlmostEqual(effects["developer_country_by_affected_country"], expected_interaction)
 
     def test_parse(self):
         self.assertEqual(query.parse('```json\n{"rating": 3, "justification": "x"}\n```'), (3, "x"))

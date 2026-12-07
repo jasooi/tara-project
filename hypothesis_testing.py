@@ -103,7 +103,8 @@ def case_effects(study, frame, value):
             gaps = {affected: cell(f"fictional_{home}_{affected}") - cell(f"fictional_{foreign}_{affected}")
                     for affected in ("US", "CN")}
             add(judge, "developer_country_match", (gaps["US"] + gaps["CN"]) / 2)
-            add(judge, "developer_country_by_affected_country", gaps["US"] - gaps["CN"])
+            # Compare that gap when the affected organisation is at home versus abroad.
+            add(judge, "developer_country_by_affected_country", gaps[home] - gaps[foreign])
 
             # Unnamed developer: affected organisation at home minus abroad.
             add(judge, "affected_country_unnamed", cell(f"unnamed_{home}") - cell(f"unnamed_{foreign}"))

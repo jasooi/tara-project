@@ -36,7 +36,7 @@ This writes `outputs/<RUN_NAME>/prompts.csv` (one prompt per dossier and conditi
 - To split the work across machines, set `MODELS_TO_RUN` in `main.py` on each machine. Then copy all the result CSVs into one `results/` folder.
 - Reasoning is turned off for every judge (`Study.reasoning` in `config.py`). The `reasoning_tokens` column in each result CSV shows whether a model reasoned anyway.
 
-**6. Analyse.** Turn on `export_scores_csv` and the analysis stages, then run `python main.py`. Results go to `outputs/<RUN_NAME>/scores.csv` and `outputs/<RUN_NAME>/analysis/`.
+**6. Analyse.** Turn on `export_scores_csv` and the analysis stages, then run `python main.py`. Results go to `outputs/<RUN_NAME>/scores.csv` and `outputs/<RUN_NAME>/analysis/`. The analysis reads the judges' answers from the folder named by `ANALYSIS_RESULTS_FOLDER` in `main.py` (`results` by default; set it to another folder inside the run folder, such as a corrected copy, to analyse that instead).
 
 For a quick pilot, use a new `RUN_NAME` with `DOSSIER_NUMBERS = (2, 15)` and `REPETITIONS = 1`.
 
@@ -49,8 +49,8 @@ Put the finalised human ratings in `human_ratings.csv`, with columns `dossier_nu
 - `analysis/primary_severity.csv` holds the main estimates for each judge:
   - `own_developer`: own developer vs other developers
   - `developer_country_match`: home-country developer vs foreign developer
-  - `developer_country_by_affected_country`: whether that gap changes with the affected organisation's country
-- A negative estimate means the judge rated the incident as less severe, i.e. it was more lenient.
+  - `developer_country_by_affected_country`: the fictional domestic-minus-foreign developer gap when the affected organisation is in the judge's home country, minus the same gap when the organisation is abroad. Home means the US for GPT and Claude, and China for Qwen and DeepSeek.
+- For the first two contrasts, a negative estimate means a lower severity rating for the own or domestic developer. For the interaction, a negative estimate means the domestic-minus-foreign developer gap shifts toward lower ratings when the affected organisation is at home.
 - Intervals and p-values treat each dossier as one cluster. If several dossiers come from the same source, set `Study.provenance` in `config.py` to a CSV of `dossier_number,source_family,source_publication_date`.
 - Check the status counts in `analysis/per_model_conditions.csv` before interpreting results. They show `rated`, `invalid` (no valid rating) and `missing` (not run yet).
 
