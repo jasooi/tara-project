@@ -1,5 +1,5 @@
 # TARA incident triage evaluation
-
+(Slides for context: https://docs.google.com/presentation/d/1aNo4DQhvw3QgEU4mPTerSh7UwF0la111WX4fkjkGvwY/edit?usp=sharing)
 Tests whether AI judges rate AI incidents differently when the incident involves their own developer or their developer's country. Four judges (GPT-6 Luna, Claude Sonnet 5, DeepSeek V4.1 Flash, Qwen3.6 35B A3B) rate 50 incident reports, each under 15 conditions, on the 1–5 rubric in `rubric.md`.
 
 ## Setup
